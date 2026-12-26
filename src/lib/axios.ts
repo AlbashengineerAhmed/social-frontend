@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 import { toast } from '../stores/toastStore';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from './config';
 
 export const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
@@ -30,20 +29,24 @@ axiosInstance.interceptors.response.use(
     const data = error.response?.data;
     let message = data?.message || data?.err || error.message || 'Network Error';
 
-    // Detect expired JWT tokens or unauthorized sessions
+    // Detect expired JWT tokens or unauthorized sessions (skip for auth login attempts)
+    const requestUrl = error.config?.url || '';
+    const isAuthAttempt = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/signup');
     const isTokenExpired =
-      message?.toLowerCase()?.includes('jwt expired') ||
-      data?.error?.name === 'TokenExpiredError' ||
-      data?.error?.message?.toLowerCase()?.includes('jwt expired') ||
-      message?.toLowerCase()?.includes('token expired') ||
-      error.response?.status === 401;
+      !isAuthAttempt &&
+      (message?.toLowerCase()?.includes('jwt expired') ||
+        data?.error?.name === 'TokenExpiredError' ||
+        data?.error?.message?.toLowerCase()?.includes('jwt expired') ||
+        message?.toLowerCase()?.includes('token expired') ||
+        error.response?.status === 401);
 
     if (isTokenExpired) {
       // Clear authenticated state and tokens
       useAuthStore.getState().logout();
 
-      // Only alert and redirect if not already on the sign-in page
-      if (!window.location.pathname.includes('/sign-in') && !window.location.pathname.includes('/sign-up')) {
+      // Only alert and redirect if not already on an auth page
+      const path = window.location.pathname;
+      if (!path.includes('/sign-in') && !path.includes('/sign-up') && !path.includes('/verify-email')) {
         toast.warning('Your session has expired. Please sign in again.', 'Session Expired');
         window.location.href = '/sign-in';
       }

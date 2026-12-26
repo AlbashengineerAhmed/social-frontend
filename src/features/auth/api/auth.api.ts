@@ -12,6 +12,11 @@ export interface LoginPayload {
   password: string;
 }
 
+export interface GoogleLoginPayload {
+  idToken?: string;
+  code?: string;
+}
+
 export interface AuthResponse {
   message: string;
   access_token?: string;
@@ -53,6 +58,10 @@ export const authApi = {
 
   login: (payload: LoginPayload): Promise<AuthResponse> => {
     return axiosInstance.post('/auth/login', payload);
+  },
+
+  loginWithGmail: (payload: GoogleLoginPayload): Promise<AuthResponse> => {
+    return axiosInstance.post('/auth/loginWithGmail', payload);
   },
 
   confirmEmail: (email: string, code: string): Promise<{ message: string }> => {

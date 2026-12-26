@@ -9,6 +9,7 @@ export const useAuth = () => {
     token: store.token,
     isAuthenticated: store.isAuthenticated,
     login: store.login,
+    loginWithGoogle: store.loginWithGoogle,
     signup: store.signup,
     confirmEmail: store.confirmEmail,
     resendCode: store.resendCode,

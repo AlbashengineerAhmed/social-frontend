@@ -5,6 +5,7 @@ import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Card, CardBody } from '../../../components/ui/Card';
 import { useAuth } from '../context/AuthContext';
+import { GoogleAuthButton } from '../components/GoogleAuthButton';
 import { toast } from '../../../stores/toastStore';
 import { supportApi } from '../../support/api/support.api';
 import { createPortal } from 'react-dom';
@@ -179,6 +180,17 @@ export const SignInPage: React.FC = () => {
                 {loading ? 'Logging in...' : 'Login'}
               </Button>
             </form>
+
+            <div className="relative my-5">
+              <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                <div className="w-full border-t border-gray-200" />
+              </div>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-white px-3 text-gray-400 font-medium">Or continue with</span>
+              </div>
+            </div>
+
+            <GoogleAuthButton label="Continue with Google" disabled={loading} onError={setError} />
 
             <div className="mt-6 text-center">
               <p className="text-xs text-gray-400">

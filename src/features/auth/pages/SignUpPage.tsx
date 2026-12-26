@@ -17,6 +17,7 @@ import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Card, CardBody } from '../../../components/ui/Card';
 import { useAuth } from '../context/AuthContext';
+import { GoogleAuthButton } from '../components/GoogleAuthButton';
 import { toast } from '../../../stores/toastStore';
 
 export const SignUpPage: React.FC = () => {
@@ -451,6 +452,17 @@ export const SignUpPage: React.FC = () => {
                 >
                   {loading ? 'Creating account...' : 'Sign me up'}
                 </Button>
+
+                <div className="relative my-4">
+                  <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div className="w-full border-t border-gray-200" />
+                  </div>
+                  <div className="relative flex justify-center text-xs">
+                    <span className="bg-white px-3 text-gray-400 font-medium">Or sign up with</span>
+                  </div>
+                </div>
+
+                <GoogleAuthButton label="Sign up with Google" disabled={loading} onError={setError} />
               </form>
             ) : (
               <form onSubmit={handleConfirmOtp} className="space-y-6">

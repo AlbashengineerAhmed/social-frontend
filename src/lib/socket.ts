@@ -1,14 +1,13 @@
 import { io, Socket } from 'socket.io-client';
-
-const SOCKET_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_BASE_URL } from './config';
 
 let socket: Socket | null = null;
 
 export const getSocket = (userId?: string): Socket => {
   if (!socket) {
-    socket = io(SOCKET_URL, {
+    socket = io(API_BASE_URL, {
       autoConnect: true,
-      transports: ['websocket', 'polling'],
+      transports: ['polling', 'websocket'],
     });
 
     socket.on('connect', () => {

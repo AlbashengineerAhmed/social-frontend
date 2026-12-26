@@ -1,13 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { 
-  Search, 
-  MessageSquare, 
-  Settings, 
-  Bell, 
-  Home, 
-  Users, 
+import {
+  Search,
+  MessageSquare,
+  Settings,
+  Bell,
+  Home,
+  Users,
   Calendar,
   Image,
   Video,
@@ -118,45 +118,40 @@ export const Navbar: React.FC = () => {
           <nav className="hidden lg:flex items-center gap-1">
             <Link
               to="/"
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                isActive('/') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
-              }`}
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${isActive('/') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
+                }`}
             >
               <Home className="w-4 h-4" />
               Feed
             </Link>
             <Link
               to="/groups"
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                isActive('/groups') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
-              }`}
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${isActive('/groups') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
+                }`}
             >
               <Users className="w-4 h-4" />
               Groups
             </Link>
             <Link
               to="/events"
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                isActive('/events') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
-              }`}
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${isActive('/events') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
+                }`}
             >
               <Calendar className="w-4 h-4" />
               Events
             </Link>
             <Link
               to="/albums"
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                isActive('/albums') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
-              }`}
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${isActive('/albums') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
+                }`}
             >
               <Image className="w-4 h-4" />
               Albums
             </Link>
             <Link
               to="/videos"
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                isActive('/videos') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
-              }`}
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${isActive('/videos') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'
+                }`}
             >
               <Video className="w-4 h-4" />
               Videos
@@ -167,9 +162,8 @@ export const Navbar: React.FC = () => {
             <Link
               to="/messaging"
               title="Messaging"
-              className={`p-2.5 rounded-xl transition-colors relative ${
-                isActive('/messaging') ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
+              className={`p-2.5 rounded-xl transition-colors relative ${isActive('/messaging') ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
             >
               <MessageSquare className="w-5 h-5" />
             </Link>
@@ -177,12 +171,11 @@ export const Navbar: React.FC = () => {
             <Link
               to="/notifications"
               title={unreadCount > 0 ? `${unreadCount} unread notifications` : 'Notifications'}
-              className={`p-2.5 rounded-xl transition-all relative flex items-center justify-center ${
-                isActive('/notifications') ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
+              className={`p-2.5 rounded-xl transition-all relative flex items-center justify-center ${isActive('/notifications') ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
             >
               <Bell className={`w-5 h-5 transition-transform ${unreadCount > 0 ? 'text-blue-600 animate-bell-ring' : ''}`} />
-              
+
               {/* Only show animated red indicator & dot when unread notifications exist */}
               {unreadCount > 0 && (
                 <>
@@ -203,9 +196,8 @@ export const Navbar: React.FC = () => {
             <Link
               to="/settings"
               title="Settings"
-              className={`p-2.5 rounded-xl transition-colors ${
-                isActive('/settings') ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
+              className={`p-2.5 rounded-xl transition-colors ${isActive('/settings') ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
             >
               <Settings className="w-5 h-5" />
             </Link>
@@ -215,11 +207,10 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/admin"
                 title="Admin Dashboard"
-                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                  location.pathname.startsWith('/admin')
+                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${location.pathname.startsWith('/admin')
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
-                }`}
+                  }`}
               >
                 <Shield className="w-4 h-4 text-inherit" />
                 <span>Admin</span>
@@ -386,9 +377,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isActive('/') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive('/') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <Home className="w-4 h-4 text-blue-500" />
                     <span>Feed</span>
@@ -396,9 +386,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/groups"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isActive('/groups') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive('/groups') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <Users className="w-4 h-4 text-indigo-500" />
                     <span>Groups</span>
@@ -406,9 +395,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/events"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isActive('/events') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive('/events') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <Calendar className="w-4 h-4 text-amber-500" />
                     <span>Events</span>
@@ -416,9 +404,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/albums"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isActive('/albums') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive('/albums') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <Image className="w-4 h-4 text-emerald-500" />
                     <span>Albums</span>
@@ -426,9 +413,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/videos"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isActive('/videos') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive('/videos') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <Video className="w-4 h-4 text-rose-500" />
                     <span>Videos</span>
@@ -436,9 +422,8 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/messaging"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isActive('/messaging') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive('/messaging') ? 'text-blue-600 bg-blue-50 font-bold' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
                   >
                     <MessageSquare className="w-4 h-4 text-cyan-500" />
                     <span>Messages</span>

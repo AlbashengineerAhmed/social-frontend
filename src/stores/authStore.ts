@@ -1,13 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { User } from '../types';
-import { authApi } from '../features/auth/api/auth.api';
+import { authApi, type AuthResponse } from '../features/auth/api/auth.api';
 
 interface AuthState {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
+  loginWithGoogle: (payload: { idToken?: string; code?: string }) => Promise<void>;
   signup: (username: string, email: string, password: string, confirmationPassword: string) => Promise<void>;
   confirmEmail: (email: string, code: string) => Promise<void>;
   resendCode: (email: string) => Promise<{ message: string }>;
@@ -42,8 +43,8 @@ const mapRawUser = (u: any, fallbackEmail = ''): User => {
       u.role === 'admin'
         ? 'Lead Admin'
         : u.role === 'superAdmin'
-        ? 'Super Admin'
-        : 'Web Developer at Webestica',
+          ? 'Super Admin'
+          : 'Web Developer at Webestica',
     systemRole: u.role || 'user',
     isAdmin: u.role === 'admin' || u.role === 'superAdmin',
     address: u.address || 'San Francisco, California',
@@ -56,6 +57,45 @@ const mapRawUser = (u: any, fallbackEmail = ''): User => {
   };
 };
 
+const persistSessionFromResponse = async (
+  res: AuthResponse,
+  fallbackEmail: string,
+  set: (partial: Partial<AuthState>) => void
+) => {
+  const token = res.access_token || res.data?.access_token;
+  const refreshToken = res.refresh_token || res.data?.refresh_token;
+
+  if (!token) {
+    throw new Error('No access token received from authentication server.');
+  }
+
+  localStorage.setItem('access_token', token);
+  if (refreshToken) {
+    localStorage.setItem('refresh_token', refreshToken);
+  }
+
+  set({ token, isAuthenticated: true });
+
+  const rawUser = res.user || res.data?.user;
+  if (rawUser) {
+    set({ user: mapRawUser(rawUser, rawUser.email || fallbackEmail) });
+    return;
+  }
+
+  try {
+    const profileRes = await authApi.getProfile();
+    const pu = profileRes.user || profileRes.data?.user;
+    if (pu) {
+      set({ user: mapRawUser(pu, pu.email || fallbackEmail) });
+      return;
+    }
+  } catch {
+    // Fall back to minimal placeholder user when profile fetch fails
+  }
+
+  set({ user: mapRawUser({ _id: 'me', username: fallbackEmail ? fallbackEmail.split('@')[0] : 'Google User' }, fallbackEmail) });
+};
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
@@ -64,44 +104,13 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: Boolean(localStorage.getItem('access_token')),
 
       login: async (email: string, password: string) => {
-        const res = (await authApi.login({ email, password })) as any;
-        
-        // Extract token from either root or nested data
-        const token = res.access_token || res.data?.access_token;
-        const refreshToken = res.refresh_token || res.data?.refresh_token;
+        const res = await authApi.login({ email, password });
+        await persistSessionFromResponse(res, email, set);
+      },
 
-        if (!token) {
-          throw new Error('No access token received from authentication server.');
-        }
-
-        // Store tokens
-        localStorage.setItem('access_token', token);
-        if (refreshToken) {
-          localStorage.setItem('refresh_token', refreshToken);
-        }
-
-        // Mark authenticated immediately with token
-        set({ token, isAuthenticated: true });
-
-        // Resolve user object
-        const rawUser = res.user || res.data?.user;
-        if (rawUser) {
-          const loggedUser = mapRawUser(rawUser, email);
-          set({ user: loggedUser });
-        } else {
-          // Fetch profile using the token
-          try {
-            const profileRes = await authApi.getProfile();
-            const pu = profileRes.user || profileRes.data?.user;
-            if (pu) {
-              set({ user: mapRawUser(pu, email) });
-            } else {
-              set({ user: mapRawUser({ _id: 'me', username: email.split('@')[0] }, email) });
-            }
-          } catch {
-            set({ user: mapRawUser({ _id: 'me', username: email.split('@')[0] }, email) });
-          }
-        }
+      loginWithGoogle: async (payload: { idToken?: string; code?: string }) => {
+        const res = await authApi.loginWithGmail(payload);
+        await persistSessionFromResponse(res, '', set);
       },
 
       fetchProfile: async () => {
