@@ -1,10 +1,12 @@
 # 📱 SocialApp — Enterprise Frontend Single Page Application (SPA)
 
-> **Framework:** React 19 + TypeScript + Vite  
-> **Styling Engine:** Tailwind CSS v4  
-> **State Management:** Zustand Stores (`auth`, `toast`, `notifications`)  
-> **Routing:** React Router v7  
-> **Deployment Target:** Vercel SPA  
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-1877F2?style=for-the-badge&logo=vercel)](https://social-frontend-eta-ruddy.vercel.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
+> **Live App:** https://social-frontend-eta-ruddy.vercel.app/ · **Live API:** https://social-backend-eta-indol.vercel.app/ · **Backend Repo:** https://github.com/AlbashengineerAhmed/social-backend  
+> **Demo Account (Pre-Filled & One-Click on `/sign-in`):** `admin@social.com` / `Admin@123456`  
+> **Framework:** React 19 + TypeScript + Vite | **Styling:** Tailwind CSS v4 | **State:** Zustand | **Routing:** React Router v7
 
 ---
 

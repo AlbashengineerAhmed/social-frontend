@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff, ShieldAlert, X, Loader2 } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ShieldAlert, X, Loader2, ShieldCheck } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Card, CardBody } from '../../../components/ui/Card';
@@ -11,8 +11,8 @@ import { supportApi } from '../../support/api/support.api';
 import { createPortal } from 'react-dom';
 
 export const SignInPage: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@social.com');
+  const [password, setPassword] = useState('Admin@123456');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -73,6 +73,26 @@ export const SignInPage: React.FC = () => {
       if (lower.includes('in-valid login data') || lower.includes('in-valid account') || lower.includes('invalid credentials')) {
         msg = 'Invalid email or password. Please check your credentials and try again.';
       }
+      setError(msg);
+      toast.error(msg, 'Authentication Error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleQuickDemo = async () => {
+    const demoEmail = 'admin@social.com';
+    const demoPass = 'Admin@123456';
+    setEmail(demoEmail);
+    setPassword(demoPass);
+    setError('');
+    setLoading(true);
+    try {
+      await login(demoEmail, demoPass);
+      toast.success('Welcome back! Signed in with Demo Account.', 'Signed In');
+      navigate('/', { replace: true });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Demo login failed.';
       setError(msg);
       toast.error(msg, 'Authentication Error');
     } finally {
@@ -191,6 +211,21 @@ export const SignInPage: React.FC = () => {
             </div>
 
             <GoogleAuthButton label="Continue with Google" disabled={loading} onError={setError} />
+
+            <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/70 p-3.5 space-y-2">
+              <p className="text-center text-[11px] font-bold uppercase tracking-wider text-blue-900/70">
+                Quick Demo Access — One-Click Sign In
+              </p>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={handleQuickDemo}
+                className="w-full py-2 px-3 rounded-lg bg-white border border-blue-200 hover:border-blue-400 text-xs font-bold text-blue-700 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60 shadow-2xs"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Sign in as Demo Account (Feed & Admin)</span>
+              </button>
+            </div>
 
             <div className="mt-6 text-center">
               <p className="text-xs text-gray-400">
